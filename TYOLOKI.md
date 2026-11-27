@@ -3,6 +3,15 @@
 Tämä tiedosto välittää toteutuksen tilan ja päätökset sessioiden välillä. Lisää uusin työvaihe ylimmäksi. Älä kirjaa
 salaisuuksia tai koko keskusteluhistoriaa.
 
+## 27.11.2026 — Claude-avain vanhentunut: botti ei vastaa, uusi avain vanhenee tarkoituksella 1.3.2027 (Claude Code)
+
+- **Eeliksen havainto:** Anthropic Consolessa botin avain "aimo-…" (työtila hackathon) näkyy tilassa Vanhentunut.
+- **Tarkistus:** `npm run expiry:check` näyttää kaiken kunnossa (WhatsApp-token 13.1.2027, Turso, hinnat), mutta se ei tarkista Claude-avainta lainkaan. Botin healthz on `ok`, mutta selainkeskustelun "moi" sai vastauksen 503 "Botti on hetken tauolla" 1,3 s:ssa. Botti ei siis todennäköisesti vastaa nyt WhatsAppissakaan. Avaimen vertailua `.env.cloud`iin ja Vercelin lokeja ei saatu tehtyä tästä sessiosta (avaimen luku estetty, Vercel CLI ei linkitetty).
+- **Eeliksen päätös:** uusi avain `valioaimo-whatsapp-tilausapuri`, joka vanhenee 1.3.2027 klo 17.00 (UTC+2). Ei "Ei koskaan" -avaimia: botin pitää lakata vastaamasta itsestään, jos Valio ei ota apuria käyttöön. Sama koskee WhatsApp-tokenia (13.1.2027).
+- **Kesken:** Eelis luo avaimen ja liittää sen tiedostoihin `.env` ja `deploy/vercel/.env.cloud`. Sen jälkeen `node deploy/vercel/push-env.mjs --only=ANTHROPIC_API_KEY`, botin uudelleenjulkaisu (sessio E) ja testiviesti selainkeskusteluun.
+- **Huom:** WhatsApp-token vanhenee ennen Claude-avainta. Jos demon halutaan toimivan maaliskuuhun, token pitää uusia ennen 13.1.2027.
+- Ei koodimuutoksia eikä testejä.
+
 ## 20.11.2026 — tilanne Valion odotukseen: uudelleenkirjoitettu WhatsApp toimii tuotannossa (Claude Code)
 
 - **Eeliksen kysymys:** onko vielä työstettävää, vai odotetaanko Valiota.
