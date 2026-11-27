@@ -8,7 +8,10 @@ salaisuuksia tai koko keskusteluhistoriaa.
 - **Eeliksen havainto:** Anthropic Consolessa botin avain "aimo-…" (työtila hackathon) näkyy tilassa Vanhentunut.
 - **Tarkistus:** `npm run expiry:check` näyttää kaiken kunnossa (WhatsApp-token 13.1.2027, Turso, hinnat), mutta se ei tarkista Claude-avainta lainkaan. Botin healthz on `ok`, mutta selainkeskustelun "moi" sai vastauksen 503 "Botti on hetken tauolla" 1,3 s:ssa. Botti ei siis todennäköisesti vastaa nyt WhatsAppissakaan. Avaimen vertailua `.env.cloud`iin ja Vercelin lokeja ei saatu tehtyä tästä sessiosta (avaimen luku estetty, Vercel CLI ei linkitetty).
 - **Eeliksen päätös:** uusi avain `valioaimo-whatsapp-tilausapuri`, joka vanhenee 1.3.2027 klo 17.00 (UTC+2). Ei "Ei koskaan" -avaimia: botin pitää lakata vastaamasta itsestään, jos Valio ei ota apuria käyttöön. Sama koskee WhatsApp-tokenia (13.1.2027).
-- **Kesken:** Eelis luo avaimen ja liittää sen tiedostoihin `.env` ja `deploy/vercel/.env.cloud`. Sen jälkeen `node deploy/vercel/push-env.mjs --only=ANTHROPIC_API_KEY`, botin uudelleenjulkaisu (sessio E) ja testiviesti selainkeskusteluun.
+- **Korjattu samana päivänä:** Eelis loi avaimen ja vaihtoi sen `.env`-tiedostoon. `push-env.mjs` lukee `ANTHROPIC_API_KEY`:n `.env`:stä, koska `.env.cloud`issa sitä ei ole. Ennen julkaisua avain tarkistettiin: `/v1/models` 200 ja yksi Haiku-kutsu 200, joten krediittejä on.
+- **Julkaistu (tämä sessio Eeliksen luvalla, koska sessio E ei ollut saatavilla):** `push-env.mjs --only=ANTHROPIC_API_KEY` ja botti mainista aee31fc: aimo-whatsapp-ao10zvbhy. Koodi on sama kuin 20.11. julkaisussa, ja välissä muuttuivat vain `package.json`:n lisenssikenttä ja `vercel.json`:n muotoilu. Worker ja muut asetukset ennallaan.
+  - Ennen julkaisua `npm test` 670/670. Tilannevedoksessa 6 fonttia ja katalogi. Fonttien kopiointi `deploy/cloudflare/public/fonts`-kansioon vaatii `mkdir`in, koska kansiota ei ole Gitissä.
+  - Julkaisun jälkeen healthz `host: cloud`, ja selainkeskustelun "moi" sai esittelyvastauksen 15 s:ssa (200). Keskustelu nollattiin. Webhookin GET-vahvistusta ja oikeaa WhatsApp-viestiä ei kokeiltu.
 - **Huom:** WhatsApp-token vanhenee ennen Claude-avainta. Jos demon halutaan toimivan maaliskuuhun, token pitää uusia ennen 13.1.2027.
 - Ei koodimuutoksia eikä testejä.
 
